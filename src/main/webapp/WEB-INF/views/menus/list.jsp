@@ -7,6 +7,7 @@
 <meta charset="UTF-8">
 <title>메뉴 목록</title>
 
+<link rel="icon" type="image/png" href="/images/favicon.ico">
 <link href="/css/common.css" rel="stylesheet" />
 
 <style>

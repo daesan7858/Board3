@@ -6,6 +6,7 @@
 <meta charset="UTF-8">
 <title>Insert title here</title>
 
+<link rel="icon" type="image/png" href="/images/favicon.ico">
 <link href="/css/common.css" rel="stylesheet" />
 
 <style>
@@ -41,6 +42,9 @@
 </head>
 <body>
   <main>
+    <!-- 메뉴 리스트 -->
+    <%@include file="/WEB-INF/include/menus.jsp" %>
+    
     <h2>사용자 추가</h2>
     <form  action="/Users/Write" method="POST" >
       <table>

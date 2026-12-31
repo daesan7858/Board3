@@ -66,10 +66,12 @@
     MENU_ID,
     TITLE,
     WRITER,
-    TO_CHAR(REGDATE, 'YYYY-MM-DD') REGDATE
+    TO_CHAR(REGDATE, 'YYYY-MM-DD') REGDATE,
     HIT
 	FROM
     BOARD
+   WHERE
+    MENU_ID = #{ menu_id }
 	ORDER BY
     IDX DESC
   </select>

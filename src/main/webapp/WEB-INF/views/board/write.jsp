@@ -1,41 +1,43 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+  <%@taglib prefix="c"  uri="http://java.sun.com/jsp/jstl/core"  %>
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
 
+<link rel="icon" type="image/png" href="/images/favicon.ico">
 <link href="/css/common.css" rel="stylesheet" />
 
 <style>
    td {
       text-align: center;      
    }
-   td:nth-of-type(1) {  
+   #table td:nth-of-type(1) {  
       width:200px;  
       background-color: #888;
       color: white;
    }
-   tr:last-of-type > td { background-color: #fff;  }
+   #table tr:last-of-type > td { background-color: #fff;  }
    
-   input { width : 100%; }
-   input[type=submit] { width : 100px; }
+   #table input { width : 100%; }
+   #table input[type=submit] {  width : 100px;}
+   #table input[type="button"] {width : 100px;}
+   #table textarea {
+   	width: 100%;
+   	height: 300px;
+   }
    
    .tduserid {
       text-align : left;
       input[type="text"] {
          width :  300px;
       }
-      input[type="button"] {
-         width :  100px;
-      }
    } 
    
-   .red   {  color: red; font-weight: bold; }
-   .green {  color: green; font-weight: bold; }
    
-
 </style>
 
 </head>
@@ -44,45 +46,33 @@
     <!-- 메뉴 리스트 -->
     <%@include file="/WEB-INF/include/menus.jsp" %>
   
-    <h2>사용자 추가</h2>
-    <form  action="/Users/Write" method="POST" >
-      <table>
+    <h2>${ menu_id } 게시글 추가</h2>
+    <form  action="/Board/Write" method="POST" >
+      <input type="hidden" name="menu_id" value="${ menu_id }" />
+      <table id="table">
         <tr>
-          <td><span class="red">*</span> 사용자 아이디</td>
-          <td class="tduserid">
-            <input type="text" name="userid" placeholder="아이디" />
-            <input type="button" value="중복확인"  id="dupIdCheck" />
-            <input type="button" value="중복확인2" id="dupIdCheck2" />
-            <span id="msg"></span>
+          <td><span class="red">*</span> 제목</td>
+          <td>
+            <input type="text" name="title" placeholder="제목" />
           </td>
         </tr>
         <tr>
-          <td><span class="red">*</span> 비밀번호</td>
-          <td><input type="password" name="passwd" id="pwd1" /></td>
+          <td><span class="red">*</span> 작성자 이름</td>
+          <td><input type="text" name="writer" placeholder="작성자"/></td>
         </tr>
         <tr>
-          <td><span class="red">*</span> 비밀번호 확인</td>
-          <td><input type="password"  id="pwd2"  /></td>
-        </tr>
-        <tr>
-          <td><span class="red">*</span> 이름</td>
-          <td><input type="text" name="username" /></td>
-        </tr>
-        <tr>
-          <td>이메일</td>
-          <td><input type="email" name="email" /></td>
-        </tr>
-        <tr>
-          <td>포인트</td>
-          <td>1000</td>
-        </tr>
-        <tr>
-          <td>가입일</td>
-          <td><span id="regdate"></span></td>
+          <td>내용</td>
+          <td>
+            <textarea name="content" maxlength="1200"></textarea>
+          </td>
         </tr>
         <tr>
           <td colspan="2">
-             <input type="submit" value="등록" />
+             <input type="submit" value="등록" />&nbsp;&nbsp;
+             <input type="button" value="목록"
+             	onclick="location.href='/Board/List?menu_id=${menu_id}'" />&nbsp;&nbsp;
+             <input type="button" value="Home"
+               onclick="location.href='/'" />             
           </td>          
         </tr>
     
